@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Software - LicenseVault</title>
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo-container" onclick="window.location.href='index.html'">
+            <div class="logo-img">🔑</div>
+            <span class="logo-text">LicenseVault</span>
+        </div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="watches.html">Watches</a></li>
+            <li><a href="software.html">Software</a></li>
+            <li><a href="store.html">Store</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="Search software...">
+            <button class="search-btn" onclick="searchProducts()">Search</button>
+            <button class="search-btn" style="background-color: #00bcd4; margin-left: 0.5rem;" onclick="document.getElementById('cartDisplay') ? (document.getElementById('cartDisplay').style.display = document.getElementById('cartDisplay').style.display === 'none' ? 'block' : 'none') : updateCartDisplay()">🛒 Cart</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>💻 Premium Software Subscriptions</h1>
+        <p>Professional software solutions for every need. Security, productivity, and innovation.</p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Sidebar Filters -->
+        <div class="sidebar">
+            <div class="filter-group">
+                <h3>Price Range</h3>
+                <div class="filter-option">
+                    <input type="checkbox" id="softPrice1" onchange="filterSoftware()">
+                    <label for="softPrice1">Below ₹3,000</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="softPrice2" onchange="filterSoftware()">
+                    <label for="softPrice2">₹3,000 - ₹5,000</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="softPrice3" onchange="filterSoftware()">
+                    <label for="softPrice3">Above ₹5,000</label>
+                </div>
+            </div>
+
+
+        </div>
+
+        <!-- Products Section -->
+        <div class="products-section">
+            <div class="products-header">
+                <h2>All Software</h2>
+                <select class="sort-select" onchange="sortSoftware(this.value)">
+                    <option value="">Sort by...</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="name">Name: A to Z</option>
+                    <option value="rating">Rating: High to Low</option>
+                </select>
+            </div>
+            <div id="softwareContainer" class="products-grid"></div>
+        </div>
+    </div>
+
+    <!-- Product Details Modal -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalProductName">Product Name</h2>
+                <button class="close-btn" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-product-image" id="modalProductImage">📦</div>
+            <div class="modal-details">
+                <div class="detail-row">
+                    <div class="detail-label">Category:</div>
+                    <div class="detail-value" id="modalCategory">-</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Price:</div>
+                    <div class="detail-value" id="modalPrice">-</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Rating:</div>
+                    <div class="detail-value" id="modalRating">-</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Reviews:</div>
+                    <div class="detail-value" id="modalReviews">-</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Description:</div>
+                    <div class="detail-value" id="modalDescription">-</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Features:</div>
+                    <div class="detail-value" id="modalFeatures">-</div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-add-cart" onclick="addToCartFromModal()">Add to Cart & Chat on WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 LicenseVault. All rights reserved. | Premium Watches & Software Subscriptions</p>
+        <p>WhatsApp: <strong>+918830681496</strong></p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const software = [
+            {
+                id: 5,
+                name: 'Pro Design Suite',
+                category: 'Software',
+                price: 4999,
+                rating: 4.7,
+                image: 'https://images.pexels.com/photos/3587478/pexels-photo-3587478.jpeg?w=400&h=400&fit=crop',
+                description: 'Professional design tools for creators and digital artists.',
+                features: 'Vector editing, 3D modeling, AI-powered tools, 1TB cloud storage',
+                reviews: 1240
+            },
+            {
+                id: 6,
+                name: 'Security Premium',
+                category: 'Software',
+                price: 2999,
+                rating: 4.6,
+                image: 'https://images.pexels.com/photos/5632633/pexels-photo-5632633.jpeg?w=400&h=400&fit=crop',
+                description: 'Complete protection for your digital life with advanced security features.',
+                features: 'Real-time protection, VPN included, Password manager, 24/7 support',
+                reviews: 890
+            },
+            {
+                id: 7,
+                name: 'Developer Toolkit',
+                category: 'Software',
+                price: 3999,
+                rating: 4.9,
+                image: 'https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?w=400&h=400&fit=crop',
+                description: 'All-in-one development suite for professional programmers.',
+                features: 'IDE, Git integration, Debugging tools, AI code completion',
+                reviews: 567
+            },
+            {
+                id: 8,
+                name: 'Business Analytics Pro',
+                category: 'Software',
+                price: 5999,
+                rating: 4.8,
+                image: 'https://images.pexels.com/photos/3944646/pexels-photo-3944646.jpeg?w=400&h=400&fit=crop',
+                description: 'Advanced analytics platform for data-driven business decisions.',
+                features: 'Real-time dashboards, ML predictions, Data visualization, API access',
+                reviews: 432
+            }
+        ];
+
+        let filteredSoftware = [...software];
+        let currentProduct = null;
+
+        function renderSoftware(productsToRender) {
+            const container = document.getElementById('softwareContainer');
+            container.innerHTML = '';
+            
+            if (productsToRender.length === 0) {
+                container.innerHTML = '<div class="no-results">No software found.</div>';
+                return;
+            }
+            
+            productsToRender.forEach(product => {
+                const card = createProductCard(product);
+                container.appendChild(card);
+            });
+        }
+
+        function filterSoftware() {
+            const prices = [];
+
+            if (document.getElementById('softPrice1').checked) prices.push(1);
+            if (document.getElementById('softPrice2').checked) prices.push(2);
+            if (document.getElementById('softPrice3').checked) prices.push(3);
+
+            filteredSoftware = software.filter(product => {
+                let priceMatch = prices.length === 0 ? true : false;
+                if (prices.includes(1) && product.price < 3000) priceMatch = true;
+                if (prices.includes(2) && product.price >= 3000 && product.price < 5000) priceMatch = true;
+                if (prices.includes(3) && product.price >= 5000) priceMatch = true;
+                
+                return priceMatch;
+            });
+
+            renderSoftware(filteredSoftware);
+        }
+
+        function sortSoftware(value) {
+            let sorted = [...filteredSoftware];
+            if (value === 'price-low') sorted.sort((a, b) => a.price - b.price);
+            else if (value === 'price-high') sorted.sort((a, b) => b.price - a.price);
+            else if (value === 'name') sorted.sort((a, b) => a.name.localeCompare(b.name));
+            else if (value === 'rating') sorted.sort((a, b) => b.rating - a.rating);
+            
+            renderSoftware(sorted);
+        }
+
+        function searchProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const searched = software.filter(p => p.name.toLowerCase().includes(query));
+            renderSoftware(searched);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSoftware(software);
+        });
+    </script>
+</body>
+</html>

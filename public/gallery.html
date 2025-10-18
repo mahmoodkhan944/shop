@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - LicenseVault</title>
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo-container" onclick="window.location.href='index.html'">
+            <div class="logo-img">🔑</div>
+            <span class="logo-text">LicenseVault</span>
+        </div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="watches.html">Watches</a></li>
+            <li><a href="software.html">Software</a></li>
+            <li><a href="store.html">Store</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Gallery items..." disabled>
+            <button class="search-btn" style="background-color: #00bcd4; margin-left: 0.5rem;" onclick="document.getElementById('cartDisplay') ? (document.getElementById('cartDisplay').style.display = document.getElementById('cartDisplay').style.display === 'none' ? 'block' : 'none') : updateCartDisplay()">🛒 Cart</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>📸 Product Gallery</h1>
+        <p>Explore our premium collection through high-quality images. Click any image to view in full size.</p>
+    </div>
+
+    <!-- Gallery Content -->
+    <div class="container" style="flex-direction: column;">
+        <div id="galleryContainer" class="gallery-grid"></div>
+    </div>
+
+    <!-- Image Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" onclick="closeLightbox()">×</button>
+            <div class="lightbox-image" id="lightboxImage">📦</div>
+            <div class="lightbox-title" id="lightboxTitle">Product</div>
+            <div style="color: #b0b0b0; text-align: center; margin-top: 1rem;" id="lightboxDescription"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 LicenseVault. All rights reserved. | Premium Watches & Software Subscriptions</p>
+        <p>WhatsApp: <strong>+918830681496</strong></p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const galleryProducts = [
+            {
+                id: 1,
+                name: 'Premium Chronograph',
+                category: 'Watches',
+                image: '⌚',
+                description: 'Sophisticated chronograph with Swiss precision movement'
+            },
+            {
+                id: 2,
+                name: 'Elegant Classic',
+                category: 'Watches',
+                image: '⌚',
+                description: 'Timeless elegance in every detail'
+            },
+            {
+                id: 3,
+                name: 'Sports Performance',
+                category: 'Watches',
+                image: '⌚',
+                description: 'Built for adventure and performance'
+            },
+            {
+                id: 4,
+                name: 'Luxury Gold Edition',
+                category: 'Watches',
+                image: '⌚',
+                description: 'Luxury redefined with 18K gold'
+            },
+            {
+                id: 5,
+                name: 'Pro Design Suite',
+                category: 'Software',
+                image: '💻',
+                description: 'Professional design tools for creators'
+            },
+            {
+                id: 6,
+                name: 'Security Premium',
+                category: 'Software',
+                image: '🛡️',
+                description: 'Complete digital protection'
+            },
+            {
+                id: 7,
+                name: 'Developer Toolkit',
+                category: 'Software',
+                image: '👨‍💻',
+                description: 'All-in-one development solution'
+            },
+            {
+                id: 8,
+                name: 'Business Analytics Pro',
+                category: 'Software',
+                image: '📊',
+                description: 'Data-driven business intelligence'
+            }
+        ];
+
+        function renderGallery() {
+            const container = document.getElementById('galleryContainer');
+            container.innerHTML = '';
+            
+            galleryProducts.forEach(product => {
+                const item = document.createElement('div');
+                item.className = 'gallery-item';
+                item.onclick = () => openLightbox(product);
+                item.innerHTML = `
+                    <div class="gallery-image">${product.image}</div>
+                    <div class="gallery-info">
+                        <h3 style="color: #d4af37; margin-bottom: 0.3rem;">${product.name}</h3>
+                        <p style="font-size: 0.85rem; color: #00bcd4;">${product.category}</p>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function openLightbox(product) {
+            const lightbox = document.getElementById('lightbox');
+            document.getElementById('lightboxImage').textContent = product.image;
+            document.getElementById('lightboxTitle').textContent = product.name;
+            document.getElementById('lightboxDescription').textContent = product.description;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderGallery();
+        });
+
+        // Close lightbox on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // Close lightbox on background click
+        document.getElementById('lightbox').addEventListener('click', (e) => {
+            if (e.target.id === 'lightbox') closeLightbox();
+        });
+    </script>
+</body>
+</html>

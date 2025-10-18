@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store - LicenseVault</title>
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo-container" onclick="window.location.href='index.html'">
+            <div class="logo-img">🔑</div>
+            <span class="logo-text">LicenseVault</span>
+        </div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="watches.html">Watches</a></li>
+            <li><a href="software.html">Software</a></li>
+            <li><a href="store.html">Store</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="Search products...">
+            <button class="search-btn" onclick="searchAllProducts()">Search</button>
+            <button class="search-btn" style="background-color: #00bcd4; margin-left: 0.5rem;" onclick="document.getElementById('cartDisplay') ? (document.getElementById('cartDisplay').style.display = document.getElementById('cartDisplay').style.display === 'none' ? 'block' : 'none') : updateCartDisplay()">🛒 Cart</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Complete Store</h1>
+        <p>Browse our entire collection of premium watches and software subscriptions</p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Sidebar Filters -->
+        <div class="sidebar">
+            <div class="filter-group">
+                <h3>Category</h3>
+                <div class="filter-option">
+                    <input type="checkbox" id="storeWatches" onchange="filterAllProducts()">
+                    <label for="storeWatches">Watches</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="storeSoftware" onchange="filterAllProducts()">
+                    <label for="storeSoftware">Software</label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <h3>Price Range</h3>
+                <div class="filter-option">
+                    <input type="checkbox" id="storePrice1" onchange="filterAllProducts()">
+                    <label for="storePrice1">Below ₹5,000</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="storePrice2" onchange="filterAllProducts()">
+                    <label for="storePrice2">₹5,000 - ₹15,000</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="storePrice3" onchange="filterAllProducts()">
+                    <label for="storePrice3">₹15,000 - ₹30,000</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="storePrice4" onchange="filterAllProducts()">
+                    <label for="storePrice4">Above ₹30,000</label>
+                </div>
+            </div>
+
+
+        </div>
+
+        <!-- Products Section -->
+        <div class="products-section">
+            <div class="products-header">
+                <h2>All Products</h2>
+                <select class="sort-select" onchange="sortAllProducts(this.value)">
+                    <option value="">Sort by...</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="name">Name: A to Z</option>
+                    <option value="rating">Rating: High to Low</option>
+                </select>
+            </div>
+            <div id="storeContainer" class="products-grid"></div>
+        </div>
+    </div>
+
+    <!-- Product Details Modal -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalProductName">Product Name</h2>
+                <button class="close-btn" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-product-image" id="modalProductImage">📦</div>
+            <div class="modal-details">
+                <div class="detail-row">
+                    <div class="detail-label">Category:</div>
+                    <div class="detail-value" id="modalCategory">-</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Price:</div>
+                    <div class="detail-value" id="modalPrice">-</div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-label">Description:</div>
+                    <div class="detail-value" id="modalDescription">-</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Features:</div>
+                    <div class="detail-value" id="modalFeatures">-</div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-add-cart" onclick="addToCartFromModal()">Add to Cart & Chat on WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 LicenseVault. All rights reserved. | Premium Watches & Software Subscriptions</p>
+        <p>WhatsApp: <strong>+918830681496</strong></p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const allProducts = [
+            {
+                id: 1,
+                name: 'Premium Chronograph',
+                category: 'Watches',
+                price: 24999,
+                rating: 5,
+                image: '⌚',
+                description: 'A sophisticated chronograph watch with precision timing and elegant design.',
+                features: 'Stainless steel case, Water resistant, Swiss movement, Leather strap',
+                reviews: 156
+            },
+            {
+                id: 2,
+                name: 'Elegant Classic',
+                category: 'Watches',
+                price: 16999,
+                rating: 4.5,
+                image: '⌚',
+                description: 'Timeless elegance meets modern craftsmanship in this classic timepiece.',
+                features: 'Gold plated, Sapphire crystal, Automatic movement, Mesh bracelet',
+                reviews: 89
+            },
+            {
+                id: 3,
+                name: 'Sports Performance',
+                category: 'Watches',
+                price: 18999,
+                rating: 4.8,
+                image: '⌚',
+                description: 'Built for athletes and adventurers with durability and style.',
+                features: 'Titanium body, GPS enabled, 100m water resistant, Digital display',
+                reviews: 234
+            },
+            {
+                id: 4,
+                name: 'Luxury Gold Edition',
+                category: 'Watches',
+                price: 45999,
+                rating: 5,
+                image: '⌚',
+                description: 'The epitome of luxury with 18K gold casing and diamond accents.',
+                features: '18K gold case, Diamond bezel, Perpetual calendar, Limited edition',
+                reviews: 45
+            },
+            {
+                id: 5,
+                name: 'Pro Design Suite',
+                category: 'Software',
+                price: 4999,
+                rating: 4.7,
+                image: '💻',
+                description: 'Professional design tools for creators and digital artists.',
+                features: 'Vector editing, 3D modeling, AI-powered tools, 1TB cloud storage',
+                reviews: 1240
+            },
+            {
+                id: 6,
+                name: 'Security Premium',
+                category: 'Software',
+                price: 2999,
+                rating: 4.6,
+                image: '🛡️',
+                description: 'Complete protection for your digital life with advanced security features.',
+                features: 'Real-time protection, VPN included, Password manager, 24/7 support',
+                reviews: 890
+            },
+            {
+                id: 7,
+                name: 'Developer Toolkit',
+                category: 'Software',
+                price: 3999,
+                rating: 4.9,
+                image: '👨‍💻',
+                description: 'All-in-one development suite for professional programmers.',
+                features: 'IDE, Git integration, Debugging tools, AI code completion',
+                reviews: 567
+            },
+            {
+                id: 8,
+                name: 'Business Analytics Pro',
+                category: 'Software',
+                price: 5999,
+                rating: 4.8,
+                image: '📊',
+                description: 'Advanced analytics platform for data-driven business decisions.',
+                features: 'Real-time dashboards, ML predictions, Data visualization, API access',
+                reviews: 432
+            }
+        ];
+
+        let filteredStoreProducts = [...allProducts];
+        let currentProduct = null;
+
+        function renderStoreProducts(productsToRender) {
+            const container = document.getElementById('storeContainer');
+            container.innerHTML = '';
+            
+            if (productsToRender.length === 0) {
+                container.innerHTML = '<div class="no-results">No products found. Try adjusting your filters.</div>';
+                return;
+            }
+            
+            productsToRender.forEach(product => {
+                const card = createProductCard(product);
+                container.appendChild(card);
+            });
+        }
+
+        function filterAllProducts() {
+            const categories = [];
+            const prices = [];
+
+            if (document.getElementById('storeWatches').checked) categories.push('Watches');
+            if (document.getElementById('storeSoftware').checked) categories.push('Software');
+
+            if (document.getElementById('storePrice1').checked) prices.push(1);
+            if (document.getElementById('storePrice2').checked) prices.push(2);
+            if (document.getElementById('storePrice3').checked) prices.push(3);
+            if (document.getElementById('storePrice4').checked) prices.push(4);
+
+            filteredStoreProducts = allProducts.filter(product => {
+                let categoryMatch = categories.length === 0 ? true : categories.includes(product.category);
+                
+                let priceMatch = prices.length === 0 ? true : false;
+                if (prices.includes(1) && product.price < 5000) priceMatch = true;
+                if (prices.includes(2) && product.price >= 5000 && product.price < 15000) priceMatch = true;
+                if (prices.includes(3) && product.price >= 15000 && product.price < 30000) priceMatch = true;
+                if (prices.includes(4) && product.price >= 30000) priceMatch = true;
+                
+                return categoryMatch && priceMatch;
+            });
+
+            renderStoreProducts(filteredStoreProducts);
+        }
+
+        function sortAllProducts(value) {
+            let sorted = [...filteredStoreProducts];
+            if (value === 'price-low') sorted.sort((a, b) => a.price - b.price);
+            else if (value === 'price-high') sorted.sort((a, b) => b.price - a.price);
+            else if (value === 'name') sorted.sort((a, b) => a.name.localeCompare(b.name));
+            else if (value === 'rating') sorted.sort((a, b) => b.rating - a.rating);
+            
+            renderStoreProducts(sorted);
+        }
+
+        function searchAllProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const searched = allProducts.filter(p => p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query));
+            renderStoreProducts(searched);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderStoreProducts(allProducts);
+        });
+    </script>
+</body>
+</html>

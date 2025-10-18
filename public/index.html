@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LicenseVault - Premium Watches & Software</title>
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo-container" onclick="window.location.href='index.html'">
+            <div class="logo-img">🔑</div>
+            <span class="logo-text">LicenseVault</span>
+        </div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="watches.html">Watches</a></li>
+            <li><a href="software.html">Software</a></li>
+            <li><a href="store.html">Store</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="Search products...">
+            <button class="search-btn" onclick="searchProducts()">Search</button>
+            <button class="search-btn" style="background-color: #00bcd4; margin-left: 0.5rem;" onclick="document.getElementById('cartDisplay') ? (document.getElementById('cartDisplay').style.display = document.getElementById('cartDisplay').style.display === 'none' ? 'block' : 'none') : updateCartDisplay()">🛒 Cart</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Welcome to LicenseVault</h1>
+        <p>Premium watches and software subscriptions at your fingertips. Quality, reliability, and excellence in every product.</p>
+        <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="watches.html" class="cta-btn" style="background-color: #d4af37; color: #0a0a0a;">Shop Watches</a>
+            <a href="software.html" class="cta-btn" style="background-color: #00bcd4; color: #0a0a0a;">Explore Software</a>
+        </div>
+    </div>
+
+    <!-- Featured Section -->
+    <div class="container" style="flex-direction: column; max-width: 100%; padding: 3rem;">
+        <div style="text-align: center;">
+            <h2 style="color: #d4af37; margin-bottom: 2rem; font-size: 2rem; border-bottom: 2px solid #d4af37; padding-bottom: 1rem;">Featured Collections</h2>
+            
+            <!-- Watches Section -->
+            <h3 style="color: #00bcd4; margin-bottom: 1.5rem; margin-top: 2rem;">⌚ Premium Watches</h3>
+            <div class="products-grid" id="watchesGrid"></div>
+            <a href="watches.html" style="display: inline-block; margin: 1rem 0; padding: 0.7rem 1.5rem; background-color: #d4af37; color: #0a0a0a; text-decoration: none; border-radius: 4px; font-weight: bold;">View All Watches</a>
+
+            <!-- Software Section -->
+            <h3 style="color: #00bcd4; margin-bottom: 1.5rem; margin-top: 2rem;">💻 Premium Software</h3>
+            <div class="products-grid" id="softwareGrid"></div>
+            <a href="software.html" style="display: inline-block; margin: 1rem 0; padding: 0.7rem 1.5rem; background-color: #d4af37; color: #0a0a0a; text-decoration: none; border-radius: 4px; font-weight: bold;">View All Software</a>
+        </div>
+    </div>
+
+    <!-- Product Details Modal -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalProductName">Product Name</h2>
+                <button class="close-btn" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-product-image" id="modalProductImage">📦</div>
+            <div class="modal-details">
+                <div class="detail-row">
+                    <div class="detail-label">Category:</div>
+                    <div class="detail-value" id="modalCategory">-</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Price:</div>
+                    <div class="detail-value" id="modalPrice">-</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Rating:</div>
+                    <div class="detail-value" id="modalRating">-</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Reviews:</div>
+                    <div class="detail-value" id="modalReviews">-</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Description:</div>
+                    <div class="detail-value" id="modalDescription">-</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Features:</div>
+                    <div class="detail-value" id="modalFeatures">-</div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-add-cart" onclick="addToCartFromModal()">Add to Cart & Chat on WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 LicenseVault. All rights reserved. | Premium Watches & Software Subscriptions</p>
+        <p>WhatsApp: <strong>+918830681496</strong></p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const watchProducts = [
+            {
+                id: 1,
+                name: 'Premium Chronograph',
+                category: 'Watches',
+                price: 24999,
+                rating: 5,
+                image: 'https://images.pexels.com/photos/596913/pexels-photo-596913.jpeg?w=400&h=400&fit=crop',
+                description: 'A sophisticated chronograph watch with precision timing and elegant design.',
+                features: 'Stainless steel case, Water resistant, Swiss movement, Leather strap',
+                reviews: 156
+            },
+            {
+                id: 2,
+                name: 'Elegant Classic',
+                category: 'Watches',
+                price: 16999,
+                rating: 4.5,
+                image: 'https://images.pexels.com/photos/437038/pexels-photo-437038.jpeg?w=400&h=400&fit=crop',
+                description: 'Timeless elegance meets modern craftsmanship in this classic timepiece.',
+                features: 'Gold plated, Sapphire crystal, Automatic movement, Mesh bracelet',
+                reviews: 89
+            }
+        ];
+
+        const softwareProducts = [
+            {
+                id: 5,
+                name: 'Pro Design Suite',
+                category: 'Software',
+                price: 4999,
+                rating: 4.7,
+                image: 'https://images.pexels.com/photos/18105/pexels-photo.jpg?w=400&h=400&fit=crop',
+                description: 'Professional design tools for creators and digital artists.',
+                features: 'Vector editing, 3D modeling, AI-powered tools, 1TB cloud storage',
+                reviews: 1240
+            },
+            {
+                id: 6,
+                name: 'Security Premium',
+                category: 'Software',
+                price: 2999,
+                rating: 4.6,
+                image: 'https://images.pexels.com/photos/3807517/pexels-photo-3807517.jpeg?w=400&h=400&fit=crop',
+                description: 'Complete protection for your digital life with advanced security features.',
+                features: 'Real-time protection, VPN included, Password manager, 24/7 support',
+                reviews: 890
+            }
+        ];
+
+        function renderHomeProducts() {
+            const watchGrid = document.getElementById('watchesGrid');
+            watchGrid.innerHTML = '';
+            watchProducts.forEach(product => {
+                const card = createProductCard(product);
+                watchGrid.appendChild(card);
+            });
+
+            const softwareGrid = document.getElementById('softwareGrid');
+            softwareGrid.innerHTML = '';
+            softwareProducts.forEach(product => {
+                const card = createProductCard(product);
+                softwareGrid.appendChild(card);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', renderHomeProducts);
+    </script>
+</body>
+</html>
